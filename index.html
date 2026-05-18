@@ -1,0 +1,2668 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রিমিয়াম পাখি বিক্রয় - অর্ডার করুন</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            background: #f0f2f5;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .page-wrapper {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-wrapper::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.03) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(0,255,136,0.05) 0%, transparent 40%);
+            animation: bgFloat 20s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) rotate(-3deg); }
+        }
+
+        /* ===== TOP ANNOUNCEMENT BAR ===== */
+        .announcement-bar {
+            background: linear-gradient(90deg, #ff6b35, #f7c948, #ff6b35);
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+            color: #1a1a2e;
+            text-align: center;
+            padding: 10px 15px;
+            font-weight: 700;
+            font-size: 14px;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .announcement-bar i {
+            margin: 0 8px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        /* ===== HEADER / NAVBAR ===== */
+        .header {
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,215,0,0.2);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(247,201,72,0.4);
+        }
+
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text span {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-contact a {
+            color: #f7c948;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: 2px solid rgba(247,201,72,0.3);
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .header-contact a:hover {
+            background: rgba(247,201,72,0.1);
+            border-color: #f7c948;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== TRUST BADGES TOP ===== */
+        .trust-badges-top {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .trust-badge i {
+            color: #00ff88;
+            font-size: 16px;
+        }
+
+        /* ===== HERO PRODUCT SECTION ===== */
+        .hero-product {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 30px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .hero-product-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        /* Product Gallery */
+        .product-gallery {
+            padding: 30px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .main-image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 2px solid rgba(255,255,255,0.05);
+        }
+
+        .main-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .main-image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .main-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e3a5f, #0f2027);
+            color: rgba(255,255,255,0.7);
+        }
+
+        .main-image-placeholder i {
+            font-size: 80px;
+            margin-bottom: 15px;
+            color: #f7c948;
+            filter: drop-shadow(0 0 20px rgba(247,201,72,0.3));
+        }
+
+        .main-image-placeholder span {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .image-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, #ff6b35, #f7c948);
+            color: #1a1a2e;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+            z-index: 2;
+        }
+
+        .image-badge-right {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,255,136,0.2);
+            color: #00ff88;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid rgba(0,255,136,0.3);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .image-badge-right .dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        /* Thumbnail Gallery */
+        .thumbnail-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .thumbnail {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+            position: relative;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #f7c948;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(247,201,72,0.2);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumb-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e3a5f, #0f2027);
+            color: rgba(255,255,255,0.5);
+            font-size: 10px;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .thumb-placeholder i {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #f7c948;
+        }
+
+        /* Product Info Side */
+        .product-info {
+            padding: 40px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .product-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(247,201,72,0.1);
+            color: #f7c948;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: 1px solid rgba(247,201,72,0.2);
+            width: fit-content;
+        }
+
+        .product-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .product-subtitle {
+            color: rgba(255,255,255,0.6);
+            font-size: 15px;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stars {
+            color: #f7c948;
+            font-size: 16px;
+        }
+
+        .rating-text {
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+        }
+
+        .rating-text strong {
+            color: #ffffff;
+        }
+
+        .price-display {
+            background: linear-gradient(135deg, rgba(247,201,72,0.1), rgba(255,107,53,0.1));
+            border: 1px solid rgba(247,201,72,0.2);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .price-label {
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .current-price {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .original-price {
+            font-size: 18px;
+            color: rgba(255,255,255,0.4);
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            background: #ff4444;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .product-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .feature-item i {
+            color: #00ff88;
+            font-size: 14px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .feature-item span {
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+
+        .quick-order-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+            color: #1a1a2e;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Noto Sans Bengali', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 30px rgba(247,201,72,0.3);
+        }
+
+        .quick-order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(247,201,72,0.4);
+        }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .section-title .line {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #f7c948, #ff6b35);
+            margin: 0 auto 10px;
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+        }
+
+        /* ===== ORDER FORM SECTION ===== */
+        .order-section {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        /* Size Selection */
+        .size-selection {
+            margin-bottom: 35px;
+        }
+
+        .size-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .size-title i {
+            color: #f7c948;
+        }
+
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        .size-card {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .size-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .size-card-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 15px;
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .size-card input:checked + .size-card-content {
+            border-color: #f7c948;
+            background: rgba(247,201,72,0.08);
+            box-shadow: 0 0 30px rgba(247,201,72,0.15);
+            transform: translateY(-3px);
+        }
+
+        .size-card-content:hover {
+            border-color: rgba(247,201,72,0.4);
+            background: rgba(247,201,72,0.05);
+        }
+
+        .size-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, rgba(247,201,72,0.2), rgba(255,107,53,0.2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .size-card input:checked + .size-card-content .size-icon {
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+        }
+
+        .size-day {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .size-label-text {
+            color: rgba(255,255,255,0.5);
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .size-price {
+            background: rgba(0,255,136,0.1);
+            color: #00ff88;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            border: 1px solid rgba(0,255,136,0.2);
+        }
+
+        .size-card input:checked + .size-card-content .size-price {
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+            color: #1a1a2e;
+            border-color: transparent;
+        }
+
+        .check-mark {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a2e;
+            font-size: 12px;
+            font-weight: 900;
+            z-index: 2;
+        }
+
+        .size-card input:checked ~ .check-mark {
+            display: flex;
+        }
+
+        /* Quantity */
+        .quantity-section {
+            margin-bottom: 35px;
+        }
+
+        .quantity-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .quantity-label {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quantity-label i {
+            color: #f7c948;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 50px;
+            height: 50px;
+            border: none;
+            background: transparent;
+            color: #f7c948;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+        }
+
+        .qty-btn:hover {
+            background: rgba(247,201,72,0.1);
+        }
+
+        .qty-input {
+            width: 70px;
+            height: 50px;
+            border: none;
+            background: transparent;
+            color: #ffffff;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'Noto Sans Bengali', sans-serif;
+            border-left: 1px solid rgba(255,255,255,0.1);
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .qty-input:focus {
+            outline: none;
+        }
+
+        .total-price-display {
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .total-label {
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+        }
+
+        .total-amount {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== CUSTOMER INFO FORM ===== */
+        .form-section {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-group label i {
+            color: #f7c948;
+            font-size: 14px;
+        }
+
+        .required-star {
+            color: #ff4444;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 15px;
+            font-family: 'Noto Sans Bengali', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #f7c948;
+            background: rgba(247,201,72,0.05);
+            box-shadow: 0 0 20px rgba(247,201,72,0.1);
+        }
+
+        .form-group select {
+            appearance: none;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23f7c948' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L2 5h12z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+
+        .form-group select option {
+            background: #1a1a2e;
+            color: #ffffff;
+            padding: 10px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        /* District Search */
+        .district-wrapper {
+            position: relative;
+        }
+
+        .district-search-container {
+            position: relative;
+        }
+
+        .district-search {
+            width: 100%;
+            padding: 14px 18px 14px 45px !important;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 15px;
+            font-family: 'Noto Sans Bengali', sans-serif;
+        }
+
+        .district-search:focus {
+            outline: none;
+            border-color: #f7c948;
+            background: rgba(247,201,72,0.05);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #f7c948;
+            font-size: 16px;
+        }
+
+        .district-dropdown {
+            position: absolute;
+            top: calc(100% + 5px);
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.98);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(247,201,72,0.2);
+            border-radius: 12px;
+            max-height: 250px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .district-dropdown.show {
+            display: block;
+        }
+
+        .district-dropdown::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .district-dropdown::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .district-dropdown::-webkit-scrollbar-thumb {
+            background: rgba(247,201,72,0.3);
+            border-radius: 3px;
+        }
+
+        .district-option {
+            padding: 12px 18px;
+            color: rgba(255,255,255,0.8);
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .district-option:hover {
+            background: rgba(247,201,72,0.1);
+            color: #f7c948;
+        }
+
+        .district-option i {
+            color: #f7c948;
+            font-size: 12px;
+            opacity: 0;
+        }
+
+        .district-option:hover i {
+            opacity: 1;
+        }
+
+        .district-option.selected {
+            background: rgba(247,201,72,0.15);
+            color: #f7c948;
+            font-weight: 600;
+        }
+
+        .district-option.selected i {
+            opacity: 1;
+        }
+
+        .no-result {
+            padding: 20px;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 14px;
+        }
+
+        .selected-district {
+            display: none;
+            margin-top: 8px;
+            padding: 8px 15px;
+            background: rgba(247,201,72,0.1);
+            border: 1px solid rgba(247,201,72,0.2);
+            border-radius: 8px;
+            color: #f7c948;
+            font-size: 13px;
+            font-weight: 600;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .selected-district.show {
+            display: inline-flex;
+        }
+
+        .clear-district {
+            cursor: pointer;
+            color: #ff4444;
+            margin-left: auto;
+        }
+
+        /* ===== DELIVERY SECTION ===== */
+        .delivery-section {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .delivery-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .delivery-card {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .delivery-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .delivery-card-content {
+            padding: 25px 20px;
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .delivery-card input:checked + .delivery-card-content {
+            border-color: #f7c948;
+            background: rgba(247,201,72,0.08);
+            box-shadow: 0 0 30px rgba(247,201,72,0.1);
+        }
+
+        .delivery-card-content:hover {
+            border-color: rgba(247,201,72,0.3);
+        }
+
+        .delivery-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, rgba(247,201,72,0.2), rgba(255,107,53,0.2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 22px;
+            color: #f7c948;
+        }
+
+        .delivery-card input:checked + .delivery-card-content .delivery-icon {
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+            color: #1a1a2e;
+        }
+
+        .delivery-name {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .delivery-time {
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .delivery-charge {
+            color: #00ff88;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        /* ===== PAYMENT SECTION ===== */
+        .payment-section {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .payment-card {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .payment-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .payment-card-content {
+            padding: 25px 15px;
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .payment-card input:checked + .payment-card-content {
+            border-color: #f7c948;
+            background: rgba(247,201,72,0.08);
+        }
+
+        .payment-card-content:hover {
+            border-color: rgba(247,201,72,0.3);
+        }
+
+        .payment-logo {
+            height: 45px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* bKash Logo */
+        .bkash-logo {
+            width: 100px;
+            height: 40px;
+            background: linear-gradient(135deg, #E2136E, #9E1F63);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        /* Nagad Logo */
+        .nagad-logo {
+            width: 100px;
+            height: 40px;
+            background: linear-gradient(135deg, #F6921E, #ED1C24);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        /* COD Logo */
+        .cod-logo {
+            width: 100px;
+            height: 40px;
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .payment-name {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .payment-desc {
+            color: rgba(255,255,255,0.4);
+            font-size: 11px;
+        }
+
+        /* Payment Details */
+        .payment-details {
+            background: rgba(247,201,72,0.05);
+            border: 1px solid rgba(247,201,72,0.15);
+            border-radius: 16px;
+            padding: 25px;
+            display: none;
+        }
+
+        .payment-details.show {
+            display: block;
+        }
+
+        .payment-number {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+        }
+
+        .payment-number-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a2e;
+            font-size: 18px;
+        }
+
+        .payment-number-text {
+            flex: 1;
+        }
+
+        .payment-number-text .label {
+            color: rgba(255,255,255,0.5);
+            font-size: 11px;
+        }
+
+        .payment-number-text .number {
+            color: #f7c948;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .copy-btn {
+            padding: 8px 16px;
+            background: rgba(247,201,72,0.2);
+            border: 1px solid rgba(247,201,72,0.3);
+            border-radius: 8px;
+            color: #f7c948;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: 'Noto Sans Bengali', sans-serif;
+        }
+
+        .copy-btn:hover {
+            background: rgba(247,201,72,0.3);
+        }
+
+        .payment-instruction {
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+            padding: 12px;
+            background: rgba(255,68,68,0.05);
+            border: 1px solid rgba(255,68,68,0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .payment-instruction i {
+            color: #ff4444;
+            margin-top: 3px;
+        }
+
+        .trx-group {
+            margin-top: 15px;
+        }
+
+        .trx-group label {
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .trx-group input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 15px;
+            font-family: 'Noto Sans Bengali', sans-serif;
+        }
+
+        .trx-group input:focus {
+            outline: none;
+            border-color: #f7c948;
+        }
+
+        /* ===== ORDER SUMMARY ===== */
+        .order-summary {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .summary-rows {
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-row .label {
+            color: rgba(255,255,255,0.6);
+            font-size: 15px;
+        }
+
+        .summary-row .value {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(247,201,72,0.1), rgba(255,107,53,0.1));
+            border: 2px solid rgba(247,201,72,0.2);
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .summary-total .label {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .summary-total .value {
+            font-size: 30px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Submit Button */
+        .submit-order-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+            color: #1a1a2e;
+            border: none;
+            border-radius: 16px;
+            font-size: 20px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Noto Sans Bengali', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 8px 30px rgba(247,201,72,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-order-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: btnShine 3s infinite;
+        }
+
+        @keyframes btnShine {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .submit-order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(247,201,72,0.4);
+        }
+
+        .submit-order-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-order-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== SECURITY & TRUST ===== */
+        .security-badges {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255,255,255,0.4);
+            font-size: 12px;
+        }
+
+        .security-badge i {
+            color: #00ff88;
+        }
+
+        /* ===== WHY CHOOSE US ===== */
+        .why-us {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .why-us-card {
+            text-align: center;
+            padding: 25px 15px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .why-us-card:hover {
+            border-color: rgba(247,201,72,0.2);
+            transform: translateY(-5px);
+        }
+
+        .why-us-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(247,201,72,0.15), rgba(255,107,53,0.15));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 26px;
+            color: #f7c948;
+        }
+
+        .why-us-card h4 {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .why-us-card p {
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: rgba(0,0,0,0.3);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.4);
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: #f7c948;
+            text-decoration: none;
+        }
+
+        /* ===== SUCCESS MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 1px solid rgba(247,201,72,0.2);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            animation: modalPop 0.5s ease;
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00ff88, #00b894);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            color: #1a1a2e;
+        }
+
+        .modal-content h3 {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .modal-content p {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 25px;
+        }
+
+        .modal-close-btn {
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+            color: #1a1a2e;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Noto Sans Bengali', sans-serif;
+        }
+
+        /* ===== FLOATING BUTTONS ===== */
+        .floating-buttons {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        .float-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+        }
+
+        .call-btn {
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .hero-product-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .product-info {
+                padding: 30px 25px;
+            }
+
+            .product-title {
+                font-size: 26px;
+            }
+
+            .current-price {
+                font-size: 28px;
+            }
+
+            .product-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .announcement-bar {
+                font-size: 12px;
+                padding: 8px 10px;
+            }
+
+            .header-inner {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .container {
+                padding: 15px 10px;
+            }
+
+            .order-section,
+            .form-section,
+            .delivery-section,
+            .payment-section,
+            .order-summary,
+            .why-us {
+                padding: 25px 18px;
+                border-radius: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .size-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .delivery-options {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .why-us-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .trust-badges-top {
+                gap: 15px;
+            }
+
+            .trust-badge {
+                font-size: 11px;
+            }
+
+            .thumbnail-gallery {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+            }
+
+            .product-gallery {
+                padding: 15px;
+            }
+
+            .quantity-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .total-price-display {
+                margin-left: 0;
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            .section-title h2 {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .size-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .size-card-content {
+                padding: 15px 10px;
+            }
+
+            .why-us-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-text h1 {
+                font-size: 18px;
+            }
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f0c29;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #f7c948, #ff6b35);
+            border-radius: 4px;
+        }
+
+        /* ===== STOCK COUNTER ===== */
+        .stock-counter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            background: rgba(255,68,68,0.08);
+            border: 1px solid rgba(255,68,68,0.2);
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .stock-counter i {
+            color: #ff4444;
+            animation: pulse 1s infinite;
+        }
+
+        .stock-counter span {
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+        }
+
+        .stock-counter strong {
+            color: #ff4444;
+        }
+
+        /* ===== VISITORS COUNTER ===== */
+        .visitors-counter {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .visitors-counter .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <i class="fas fa-fire"></i>
+        সীমিত সময়ের জন্য বিশেষ অফার! আজই অর্ডার করুন এবং বিশেষ ডিসকাউন্ট পান!
+        <i class="fas fa-fire"></i>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">🐦</div>
+                <div class="logo-text">
+                    <h1>পাখি মার্কেট</h1>
+                    <span>Premium Bird Shop</span>
+                </div>
+            </div>
+            <div class="header-contact">
+                <a href="tel:01792725543">
+                    <i class="fas fa-phone-alt"></i>
+                    ০১৭৯২-৭২৫৫৪৩
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust Badges -->
+    <div class="container" style="padding-bottom: 0;">
+        <div class="trust-badges-top">
+            <div class="trust-badge">
+                <i class="fas fa-check-circle"></i>
+                ১০০% সুস্থ পাখি
+            </div>
+            <div class="trust-badge">
+                <i class="fas fa-check-circle"></i>
+                সারাদেশে ডেলিভারি
+            </div>
+            <div class="trust-badge">
+                <i class="fas fa-check-circle"></i>
+                ক্যাশ অন ডেলিভারি
+            </div>
+            <div class="trust-badge">
+                <i class="fas fa-check-circle"></i>
+                লাইভ সাপোর্ট
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- ===== HERO PRODUCT ===== -->
+        <div class="hero-product">
+            <div class="hero-product-inner">
+                <!-- Gallery Side -->
+                <div class="product-gallery">
+                    <div class="main-image-container" id="mainImage">
+                        <div class="image-badge">🔥 বেস্ট সেলার</div>
+                        <div class="image-badge-right">
+                            <span class="dot"></span> স্টকে আছে
+                        </div>
+                        <!-- Replace src with your actual image -->
+                        <div class="main-image-placeholder">
+                            <i class="fas fa-dove"></i>
+                            <span>প্রোডাক্ট ছবি</span>
+                            <small style="color: rgba(255,255,255,0.4); margin-top: 8px;">আপনার পাখির ছবি এখানে দিন</small>
+                        </div>
+                        <!-- <img src="your-main-image.jpg" alt="পাখি"> -->
+                    </div>
+
+                    <!-- Thumbnails -->
+                    <div class="thumbnail-gallery">
+                        <div class="thumbnail active" onclick="changeThumbnail(this, 1)">
+                            <div class="thumb-placeholder">
+                                <i class="fas fa-dove"></i>
+                                <span>ছবি ১</span>
+                            </div>
+                            <!-- <img src="thumb1.jpg" alt=""> -->
+                        </div>
+                        <div class="thumbnail" onclick="changeThumbnail(this, 2)">
+                            <div class="thumb-placeholder">
+                                <i class="fas fa-dove"></i>
+                                <span>ছবি ২</span>
+                            </div>
+                        </div>
+                        <div class="thumbnail" onclick="changeThumbnail(this, 3)">
+                            <div class="thumb-placeholder">
+                                <i class="fas fa-dove"></i>
+                                <span>ছবি ৩</span>
+                            </div>
+                        </div>
+                        <div class="thumbnail" onclick="changeThumbnail(this, 4)">
+                            <div class="thumb-placeholder">
+                                <i class="fas fa-dove"></i>
+                                <span>ছবি ৪</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Info Side -->
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fas fa-tag"></i> প্রিমিয়াম কোয়ালিটি
+                    </div>
+
+                    <h2 class="product-title">প্রিমিয়াম কবুতর / লাভবার্ড</h2>
+
+                    <p class="product-subtitle">
+                        সুস্থ, সবল ও ভ্যাক্সিনেটেড পাখি। আমাদের ফার্ম থেকে সরাসরি আপনার দোরগোড়ায়। সর্বোচ্চ মান নিশ্চিত।
+                    </p>
+
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-text"><strong>৪.৮</strong> (২৫০+ রিভিউ)</span>
+                    </div>
+
+                    <div class="visitors-counter">
+                        <span class="live-dot"></span>
+                        <span>এখন <strong id="visitorCount">২৩</strong> জন এই পেইজ দেখছে</span>
+                    </div>
+
+                    <div class="price-display">
+                        <div class="price-label">মূল্য শুরু</div>
+                        <div class="price-row">
+                            <span class="current-price" id="headerPrice">৳ ০</span>
+                            <span class="original-price">৳ ৫০০</span>
+                            <span class="discount-badge">-২০%</span>
+                        </div>
+                    </div>
+
+                    <div class="product-features">
+                        <div class="feature-item">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>সুস্থ ও সবল</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-syringe"></i>
+                            <span>ভ্যাক্সিনেটেড</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-truck"></i>
+                            <span>নিরাপদ ডেলিভারি</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-undo"></i>
+                            <span>রিটার্ন গ্যারান্টি</span>
+                        </div>
+                    </div>
+
+                    <div class="stock-counter">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>⚠️ মাত্র <strong id="stockCount">১২</strong> টি বাকি আছে! দ্রুত অর্ডার করুন।</span>
+                    </div>
+
+                    <button class="quick-order-btn" onclick="scrollToOrder()">
+                        <i class="fas fa-shopping-cart"></i>
+                        এখনই অর্ডার করুন
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ORDER FORM ===== -->
+        <form id="orderForm" onsubmit="submitOrder(event)">
+
+            <!-- Size Selection -->
+            <div class="order-section" id="orderSection">
+                <div class="section-title">
+                    <div class="line"></div>
+                    <h2>📏 সাইজ / বয়স নির্বাচন করুন</h2>
+                    <p>আপনার পছন্দের সাইজ সিলেক্ট করুন</p>
+                </div>
+
+                <div class="size-selection">
+                    <div class="size-grid">
+                        <label class="size-card">
+                            <input type="radio" name="bird_size" value="1_day" data-price="150" data-label="০১ দিন" required>
+                            <div class="size-card-content">
+                                <div class="size-icon">🐣</div>
+                                <div class="size-day">০১ দিন</div>
+                                <div class="size-label-text">নবজাতক</div>
+                                <div class="size-price">৳ ১৫০</div>
+                            </div>
+                            <div class="check-mark"><i class="fas fa-check"></i></div>
+                        </label>
+
+                        <label class="size-card">
+                            <input type="radio" name="bird_size" value="10_days" data-price="250" data-label="১০ দিন">
+                            <div class="size-card-content">
+                                <div class="size-icon">🐤</div>
+                                <div class="size-day">১০ দিন</div>
+                                <div class="size-label-text">শিশু পাখি</div>
+                                <div class="size-price">৳ ২৫০</div>
+                            </div>
+                            <div class="check-mark"><i class="fas fa-check"></i></div>
+                        </label>
+
+                        <label class="size-card">
+                            <input type="radio" name="bird_size" value="15_days" data-price="350" data-label="১৫ দিন">
+                            <div class="size-card-content">
+                                <div class="size-icon">🐥</div>
+                                <div class="size-day">১৫ দিন</div>
+                                <div class="size-label-text">বাড়ন্ত পাখি</div>
+                                <div class="size-price">৳ ৩৫০</div>
+                            </div>
+                            <div class="check-mark"><i class="fas fa-check"></i></div>
+                        </label>
+
+                        <label class="size-card">
+                            <input type="radio" name="bird_size" value="20_days" data-price="450" data-label="২০ দিন">
+                            <div class="size-card-content">
+                                <div class="size-icon">🐦</div>
+                                <div class="size-day">২০ দিন</div>
+                                <div class="size-label-text">কিশোর পাখি</div>
+                                <div class="size-price">৳ ৪৫০</div>
+                            </div>
+                            <div class="check-mark"><i class="fas fa-check"></i></div>
+                        </label>
+
+                        <label class="size-card">
+                            <input type="radio" name="bird_size" value="30_days" data-price="600" data-label="৩০ দিন">
+                            <div class="size-card-content">
+                                <div class="size-icon">🦅</div>
+                                <div class="size-day">৩০ দিন</div>
+                                <div class="size-label-text">পূর্ণবয়স্ক</div>
+                                <div class="size-price">৳ ৬০০</div>
+                            </div>
+                            <div class="check-mark"><i class="fas fa-check"></i></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Quantity -->
+                <div class="quantity-section">
+                    <div class="quantity-wrapper">
+                        <div class="quantity-label">
+                            <i class="fas fa-layer-group"></i>
+                            পরিমাণ:
+                        </div>
+                        <div class="quantity-control">
+                            <button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
+                            <input type="number" class="qty-input" id="quantity" value="1" min="1" max="50" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+                        </div>
+                        <div class="total-price-display">
+                            <div class="total-label">মোট মূল্য</div>
+                            <div class="total-amount" id="totalProductPrice">৳ ০</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Information -->
+            <div class="form-section">
+                <div class="section-title">
+                    <div class="line"></div>
+                    <h2>👤 আপনার তথ্য দিন</h2>
+                    <p>সঠিক তথ্য দিন, নাহলে অর্ডার বাতিল হতে পারে</p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-user"></i>
+                            আপনার নাম <span class="required-star">*</span>
+                        </label>
+                        <input type="text" name="customer_name" id="customerName" placeholder="আপনার পূর্ণ নাম লিখুন" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-phone"></i>
+                            মোবাইল নম্বর <span class="required-star">*</span>
+                        </label>
+                        <input type="tel" name="customer_phone" id="customerPhone" placeholder="০১XXXXXXXXX" pattern="01[0-9]{9}" maxlength="11" required>
+                    </div>
+
+                    <!-- District Selection with Search -->
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-map-marker-alt"></i>
+                            জেলা নির্বাচন করুন <span class="required-star">*</span>
+                        </label>
+                        <div class="district-wrapper">
+                            <div class="district-search-container">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="district-search" id="districtSearch" placeholder="জেলা খুঁজুন বা সিলেক্ট করুন..." autocomplete="off">
+                                <div class="district-dropdown" id="districtDropdown"></div>
+                            </div>
+                            <input type="hidden" name="customer_district" id="selectedDistrict" required>
+                            <div class="selected-district" id="selectedDistrictBadge">
+                                <i class="fas fa-map-pin"></i>
+                                <span id="selectedDistrictText"></span>
+                                <span class="clear-district" onclick="clearDistrict()"><i class="fas fa-times-circle"></i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-map"></i>
+                            এলাকা / থানা
+                        </label>
+                        <input type="text" name="customer_area" placeholder="আপনার এলাকার নাম">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>
+                            <i class="fas fa-home"></i>
+                            পূর্ণ ঠিকানা <span class="required-star">*</span>
+                        </label>
+                        <textarea name="customer_address" id="customerAddress" placeholder="আপনার বিস্তারিত ঠিকানা লিখুন (বাড়ি নং, রোড, গ্রাম/মহল্লা, পোস্ট অফিস)" required></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>
+                            <i class="fas fa-sticky-note"></i>
+                            অর্ডার নোট (ঐচ্ছিক)
+                        </label>
+                        <input type="text" name="order_note" placeholder="কোনো বিশেষ নির্দেশনা থাকলে লিখুন...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Section -->
+            <div class="delivery-section">
+                <div class="section-title">
+                    <div class="line"></div>
+                    <h2>🚚 ডেলিভারি অপশন</h2>
+                    <p>আপনার এলাকা অনুযায়ী ডেলিভারি চার্জ নির্বাচন করুন</p>
+                </div>
+
+                <div class="delivery-options">
+                    <label class="delivery-card">
+                        <input type="radio" name="delivery_type" value="inside_dhaka" data-charge="80" required>
+                        <div class="delivery-card-content">
+                            <div class="delivery-icon">
+                                <i class="fas fa-city"></i>
+                            </div>
+                            <div class="delivery-name">ঢাকার ভিতরে</div>
+                            <div class="delivery-time">⏱ ১-২ দিনের মধ্যে</div>
+                            <div class="delivery-charge">৳ ৮০</div>
+                        </div>
+                    </label>
+
+                    <label class="delivery-card">
+                        <input type="radio" name="delivery_type" value="outside_dhaka" data-charge="150">
+                        <div class="delivery-card-content">
+                            <div class="delivery-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="delivery-name">ঢাকার বাইরে</div>
+                            <div class="delivery-time">⏱ ২-৩ দিনের মধ্যে</div>
+                            <div class="delivery-charge">৳ ১৫০</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Payment Section -->
+            <div class="payment-section">
+                <div class="section-title">
+                    <div class="line"></div>
+                    <h2>💳 পেমেন্ট পদ্ধতি</h2>
+                    <p>আপনার সুবিধামতো পেমেন্ট পদ্ধতি নির্বাচন করুন</p>
+                </div>
+
+                <div class="payment-methods">
+                    <label class="payment-card">
+                        <input type="radio" name="payment_method" value="bkash" required>
+                        <div class="payment-card-content">
+                            <div class="payment-logo">
+                                <div class="bkash-logo">bKash</div>
+                            </div>
+                            <div class="payment-name">বিকাশ</div>
+                            <div class="payment-desc">মোবাইল পেমেন্ট</div>
+                        </div>
+                    </label>
+
+                    <label class="payment-card">
+                        <input type="radio" name="payment_method" value="nagad">
+                        <div class="payment-card-content">
+                            <div class="payment-logo">
+                                <div class="nagad-logo">Nagad</div>
+                            </div>
+                            <div class="payment-name">নগদ</div>
+                            <div class="payment-desc">ডিজিটাল পেমেন্ট</div>
+                        </div>
+                    </label>
+
+                    <label class="payment-card">
+                        <input type="radio" name="payment_method" value="cod">
+                        <div class="payment-card-content">
+                            <div class="payment-logo">
+                                <div class="cod-logo">💵 COD</div>
+                            </div>
+                            <div class="payment-name">ক্যাশ অন ডেলিভারি</div>
+                            <div class="payment-desc">পণ্য পেয়ে পেমেন্ট</div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- bKash Payment Details -->
+                <div class="payment-details" id="bkashDetails">
+                    <div class="payment-number">
+                        <div class="payment-number-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="payment-number-text">
+                            <div class="label">বিকাশ নম্বর (পার্সোনাল)</div>
+                            <div class="number">01792725543</div>
+                        </div>
+                        <button type="button" class="copy-btn" onclick="copyNumber()">
+                            <i class="fas fa-copy"></i> কপি
+                        </button>
+                    </div>
+                    <div class="payment-instruction">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            উপরের নম্বরে <strong>Send Money</strong> করে Transaction ID নিচে দিন। সম্পূর্ণ অর্ডার মূল্য + ডেলিভারি চার্জ পাঠাতে হবে।
+                        </div>
+                    </div>
+                    <div class="trx-group">
+                        <label>ট্রানজেকশন আইডি (TrxID) <span class="required-star">*</span></label>
+                        <input type="text" name="bkash_trxid" id="bkashTrxId" placeholder="উদাহরণ: AKL45DFGH6">
+                    </div>
+                </div>
+
+                <!-- Nagad Payment Details -->
+                <div class="payment-details" id="nagadDetails">
+                    <div class="payment-number">
+                        <div class="payment-number-icon" style="background: linear-gradient(135deg, #F6921E, #ED1C24);">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="payment-number-text">
+                            <div class="label">নগদ নম্বর (পার্সোনাল)</div>
+                            <div class="number">01792725543</div>
+                        </div>
+                        <button type="button" class="copy-btn" onclick="copyNumber()">
+                            <i class="fas fa-copy"></i> কপি
+                        </button>
+                    </div>
+                    <div class="payment-instruction">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            উপরের নম্বরে <strong>Send Money</strong> করে Transaction ID নিচে দিন। সম্পূর্ণ অর্ডার মূল্য + ডেলিভারি চার্জ পাঠাতে হবে।
+                        </div>
+                    </div>
+                    <div class="trx-group">
+                        <label>ট্রানজেকশন আইডি (TrxID) <span class="required-star">*</span></label>
+                        <input type="text" name="nagad_trxid" id="nagadTrxId" placeholder="উদাহরণ: NAG2024XXXXX">
+                    </div>
+                </div>
+
+                <!-- COD Details -->
+                <div class="payment-details" id="codDetails">
+                    <div class="payment-instruction" style="background: rgba(0,255,136,0.05); border-color: rgba(0,255,136,0.2);">
+                        <i class="fas fa-check-circle" style="color: #00ff88;"></i>
+                        <div>
+                            <strong style="color: #00ff88;">ক্যাশ অন ডেলিভারি</strong> - পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন। ডেলিভারি ম্যানকে সম্পূর্ণ টাকা প্রদান করবেন।
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <div class="section-title">
+                    <div class="line"></div>
+                    <h2>📋 অর্ডার সামারি</h2>
+                </div>
+
+                <div class="summary-rows">
+                    <div class="summary-row">
+                        <span class="label">📦 প্রোডাক্ট সাইজ:</span>
+                        <span class="value" id="summarySize">নির্বাচন করুন</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">🔢 পরিমাণ:</span>
+                        <span class="value" id="summaryQty">১ টি</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">💰 প্রোডাক্ট মূল্য:</span>
+                        <span class="value" id="summaryProductPrice">৳ ০</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">🚚 ডেলিভারি চার্জ:</span>
+                        <span class="value" id="summaryDelivery">৳ ০</span>
+                    </div>
+                </div>
+
+                <div class="summary-total">
+                    <span class="label">সর্বমোট:</span>
+                    <span class="value" id="summaryTotal">৳ ০</span>
+                </div>
+
+                <button type="submit" class="submit-order-btn" id="submitBtn">
+                    <i class="fas fa-lock"></i>
+                    অর্ডার কনফার্ম করুন
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <div class="security-badges">
+                    <div class="security-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        নিরাপদ অর্ডার
+                    </div>
+                    <div class="security-badge">
+                        <i class="fas fa-lock"></i>
+                        তথ্য সুরক্ষিত
+                    </div>
+                    <div class="security-badge">
+                        <i class="fas fa-check-circle"></i>
+                        ১০০% বিশ্বস্ত
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- Why Choose Us -->
+        <div class="why-us">
+            <div class="section-title">
+                <div class="line"></div>
+                <h2>🌟 কেন আমাদের বেছে নিবেন?</h2>
+            </div>
+            <div class="why-us-grid">
+                <div class="why-us-card">
+                    <div class="why-us-icon">🏥</div>
+                    <h4>স্বাস্থ্যকর পাখি</h4>
+                    <p>সকল পাখি ভেটেরিনারি চেকআপ সম্পন্ন</p>
+                </div>
+                <div class="why-us-card">
+                    <div class="why-us-icon">📦</div>
+                    <h4>নিরাপদ প্যাকেজিং</h4>
+                    <p>বিশেষ যত্নে প্যাকেজিং করা হয়</p>
+                </div>
+                <div class="why-us-card">
+                    <div class="why-us-icon">🔄</div>
+                    <h4>রিটার্ন পলিসি</h4>
+                    <p>সমস্যা হলে রিটার্ন/রিপ্লেস</p>
+                </div>
+                <div class="why-us-card">
+                    <div class="why-us-icon">📞</div>
+                    <h4>২৪/৭ সাপোর্ট</h4>
+                    <p>যেকোনো সময় কল করুন</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-inner">
+            <p>© ২০২৫ পাখি মার্কেট। সর্বস্বত্ব সংরক্ষিত। | <a href="tel:01792725543">📞 ০১৭৯২-৭২৫৫৪৩</a></p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Floating Buttons -->
+<div class="floating-buttons">
+    <a href="https://wa.me/8801792725543" target="_blank" class="float-btn whatsapp-btn" title="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="tel:01792725543" class="float-btn call-btn" title="কল করুন">
+        <i class="fas fa-phone-alt"></i>
+    </a>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+    <div class="modal-content">
+        <div class="modal-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <h3>🎉 অর্ডার সফল হয়েছে!</h3>
+        <p>আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে। আমরা শীঘ্রই আপনার সাথে যোগাযোগ করবো।</p>
+        <button class="modal-close-btn" onclick="closeModal()">ঠিক আছে</button>
+    </div>
+</div>
+
+<script>
+    // ===== 64 DISTRICTS =====
+    const districts = [
+        'ঢাকা', 'ফরিদপুর', 'গাজীপুর', 'গোপালগঞ্জ', 'কিশোরগঞ্জ', 'মাদারীপুর',
+        'মানিকগঞ্জ', 'মুন্সীগঞ্জ', 'নারায়ণগঞ্জ', 'নরসিংদী', 'রাজবাড়ী', 'শরীয়তপুর',
+        'টাঙ্গাইল', 'চট্টগ্রাম', 'কুমিল্লা', 'ব্রাহ্মণবাড়িয়া', 'চাঁদপুর', 'লক্ষ্মীপুর',
+        'নোয়াখালী', 'ফেনী', 'খাগড়াছড়ি', 'রাঙ্গামাটি', 'বান্দরবান', 'কক্সবাজার',
+        'রাজশাহী', 'চাঁপাইনবাবগঞ্জ', 'নওগাঁ', 'নাটোর', 'নবাবগঞ্জ', 'পাবনা',
+        'সিরাজগঞ্জ', 'বগুড়া', 'জয়পুরহাট', 'খুলনা', 'বাগেরহাট', 'চুয়াডাঙ্গা',
+        'যশোর', 'ঝিনাইদহ', 'কুষ্টিয়া', 'মাগুরা', 'মেহেরপুর', 'নড়াইল',
+        'সাতক্ষীরা', 'বরিশাল', 'ভোলা', 'ঝালকাঠি', 'পটুয়াখালী', 'পিরোজপুর',
+        'বরগুনা', 'সিলেট', 'হবিগঞ্জ', 'মৌলভীবাজার', 'সুনামগঞ্জ', 'রংপুর',
+        'দিনাজপুর', 'গাইবান্ধা', 'কুড়িগ্রাম', 'লালমনিরহাট', 'নীলফামারী',
+        'পঞ্চগড়', 'ঠাকুরগাঁও', 'ময়মনসিংহ', 'জামালপুর', 'নেত্রকোনা', 'শেরপুর'
+    ];
+
+    // Initialize district dropdown
+    const districtDropdown = document.getElementById('districtDropdown');
+    const districtSearch = document.getElementById('districtSearch');
+
+    function renderDistricts(filter = '') {
+        const filtered = districts.filter(d =>
+            d.includes(filter) || d.toLowerCase().includes(filter.toLowerCase())
+        );
+
+        if (filtered.length === 0) {
+            districtDropdown.innerHTML = '<div class="no-result">কোনো জেলা পাওয়া যায়নি</div>';
+        } else {
+            districtDropdown.innerHTML = filtered.map(d =>
+                `<div class="district-option" onclick="selectDistrict('${d}')">
+                    <i class="fas fa-check"></i>
+                    ${d}
+                </div>`
+            ).join('');
+        }
+    }
+
+    districtSearch.addEventListener('focus', function() {
+        renderDistricts(this.value);
+        districtDropdown.classList.add('show');
+    });
+
+    districtSearch.addEventListener('input', function() {
+        renderDistricts(this.value);
+        districtDropdown.classList.add('show');
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.district-wrapper')) {
+            districtDropdown.classList.remove('show');
+        }
+    });
+
+    function selectDistrict(name) {
+        document.getElementById('selectedDistrict').value = name;
+        document.getElementById('selectedDistrictText').textContent = name;
+        document.getElementById('selectedDistrictBadge').classList.add('show');
+        districtSearch.value = name;
+        districtDropdown.classList.remove('show');
+
+        // Auto-detect delivery zone
+        const dhakaDistricts = ['ঢাকা', 'গাজীপুর', 'নারায়ণগঞ্জ'];
+        if (dhakaDistricts.includes(name)) {
+            document.querySelector('input[name="delivery_type"][value="inside_dhaka"]').checked = true;
+        } else {
+            document.querySelector('input[name="delivery_type"][value="outside_dhaka"]').checked = true;
+        }
+        updateSummary();
+    }
+
+    function clearDistrict() {
+        document.getElementById('selectedDistrict').value = '';
+        document.getElementById('selectedDistrictBadge').classList.remove('show');
+        districtSearch.value = '';
+    }
+
+    // ===== PRICE CALCULATION =====
+    let selectedPrice = 0;
+    let deliveryCharge = 0;
+
+    // Size selection
+    document.querySelectorAll('input[name="bird_size"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            selectedPrice = parseInt(this.dataset.price);
+            document.getElementById('headerPrice').textContent = '৳ ' + selectedPrice;
+            updateSummary();
+        });
+    });
+
+    // Delivery selection
+    document.querySelectorAll('input[name="delivery_type"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            deliveryCharge = parseInt(this.dataset.charge);
+            updateSummary();
+        });
+    });
+
+    // Payment selection
+    document.querySelectorAll('input[name="payment_method"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            document.getElementById('bkashDetails').classList.remove('show');
+            document.getElementById('nagadDetails').classList.remove('show');
+            document.getElementById('codDetails').classList.remove('show');
+
+            if (this.value === 'bkash') {
+                document.getElementById('bkashDetails').classList.add('show');
+            } else if (this.value === 'nagad') {
+                document.getElementById('nagadDetails').classList.add('show');
+            } else if (this.value === 'cod') {
+                document.getElementById('codDetails').classList.add('show');
+            }
+        });
+    });
+
+    // Quantity
+    function changeQty(delta) {
+        const input = document.getElementById('quantity');
+        let val = parseInt(input.value) + delta;
+        if (val < 1) val = 1;
+        if (val > 50) val = 50;
+        input.value = val;
+        updateSummary();
+    }
+
+    // Update Summary
+    function updateSummary() {
+        const qty = parseInt(document.getElementById('quantity').value);
+        const productTotal = selectedPrice * qty;
+        const grandTotal = productTotal + deliveryCharge;
+
+        // Size label
+        const selectedSize = document.querySelector('input[name="bird_size"]:checked');
+        document.getElementById('summarySize').textContent = selectedSize ? selectedSize.dataset.label : 'নির্বাচন করুন';
+
+        document.getElementById('summaryQty').textContent = qty + ' টি';
+        document.getElementById('summaryProductPrice').textContent = '৳ ' + productTotal;
+        document.getElementById('totalProductPrice').textContent = '৳ ' + productTotal;
+        document.getElementById('summaryDelivery').textContent = '৳ ' + deliveryCharge;
+        document.getElementById('summaryTotal').textContent = '৳ ' + grandTotal;
+        document.getElementById('headerPrice').textContent = '৳ ' + selectedPrice;
+    }
+
+    // ===== SCROLL TO ORDER =====
+    function scrollToOrder() {
+        document.getElementById('orderSection').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+
+    // ===== THUMBNAIL CHANGE =====
+    function changeThumbnail(el, index) {
+        document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+        el.classList.add('active');
+        // Here you would change the main image src
+    }
+
+    // ===== COPY NUMBER =====
+    function copyNumber() {
+        navigator.clipboard.writeText('01792725543').then(() => {
+            const btn = event.target.closest('.copy-btn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> কপি হয়েছে!';
+            btn.style.background = 'rgba(0,255,136,0.2)';
+            btn.style.color = '#00ff88';
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.style.background = '';
+                btn.style.color = '';
+            }, 2000);
+        });
+    }
+
+    // ===== FORM SUBMIT =====
+    function submitOrder(e) {
+        e.preventDefault();
+
+        // Validation
+        const name = document.getElementById('customerName').value.trim();
+        const phone = document.getElementById('customerPhone').value.trim();
+        const district = document.getElementById('selectedDistrict').value;
+        const address = document.getElementById('customerAddress').value.trim();
+        const size = document.querySelector('input[name="bird_size"]:checked');
+        const delivery = document.querySelector('input[name="delivery_type"]:checked');
+        const payment = document.querySelector('input[name="payment_method"]:checked');
+
+        if (!name) { alert('আপনার নাম লিখুন'); return; }
+        if (!phone || phone.length !== 11) { alert('সঠিক মোবাইল নম্বর দিন (১১ ডিজিট)'); return; }
+        if (!district) { alert('জেলা নির্বাচন করুন'); return; }
+        if (!address) { alert('ঠিকানা লিখুন'); return; }
+        if (!size) { alert('পাখির সাইজ নির্বাচন করুন'); return; }
+        if (!delivery) { alert('ডেলিভারি অপশন নির্বাচন করুন'); return; }
+        if (!payment) { alert('পেমেন্ট পদ্ধতি নির্বাচন করুন'); return; }
+
+        // bKash/Nagad TrxID validation
+        if (payment.value === 'bkash') {
+            const trx = document.getElementById('bkashTrxId').value.trim();
+            if (!trx) { alert('বিকাশ ট্রানজেকশন আইডি দিন'); return; }
+        }
+        if (payment.value === 'nagad') {
+            const trx = document.getElementById('nagadTrxId').value.trim();
+            if (!trx) { alert('নগদ ট্রানজেকশন আইডি দিন'); return; }
+        }
+
+        // Disable button
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> প্রসেসিং...';
+
+// Simulate order processing (Replace with actual WooCommerce API call)
+        setTimeout(() => {
+
+            // ===== GOOGLE SHEET =====
+            const SHEET_URL = 'আপনার Apps Script URL';
+            const sizeLabel = size ? size.dataset.label : '';
+            const deliveryLabel = delivery.value === 'inside_dhaka' ? 'ঢাকার ভিতরে' : 'ঢাকার বাইরে';
+            const payLabel = payment.value === 'bkash' ? 'বিকাশ' : payment.value === 'nagad' ? 'নগদ' : 'ক্যাশ অন ডেলিভারি';
+            const trxId = payment.value === 'bkash' ? document.getElementById('bkashTrxId').value :
+                          payment.value === 'nagad' ? document.getElementById('nagadTrxId').value : '';
+            const quantityVal = parseInt(document.getElementById('quantity')?.value) || 1;
+            const birdPrice = parseInt(size?.dataset.price) || 0;
+            const grandTotal = (birdPrice * quantityVal) + deliveryCharge;
+
+            const sheetData = {
+                date: new Date().toLocaleString('bn-BD'),
+                productName: 'প্রিমিয়াম পাখি',
+                sheetName: 'প্রিমিয়াম_পাখি',
+                source: 'Pakhi.html',
+                name: name,
+                phone: phone,
+                district: district,
+                address: address,
+                size: sizeLabel,
+                quantity: quantityVal,
+                delivery: deliveryLabel + ' (৳' + deliveryCharge + ')',
+                total: '৳' + grandTotal.toLocaleString(),
+                payment: payLabel + (trxId ? ' | TrxID: ' + trxId : '')
+            };
+            fetch(SHEET_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(sheetData)
+            }).then(() => console.log('✅ Sheet-এ সেভ')).catch(err => console.error('❌', err));
+            // ===== শেষ =====
+
+            // Show success modal
+            document.getElementById('successModal').classList.add('show');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-lock"></i> অর্ডার কনফার্ম করুন <i class="fas fa-arrow-right"></i>';
+        }, 2000);
+    }
+
+    // Close Modal
+    function closeModal() {
+        document.getElementById('successModal').classList.remove('show');
+        // Optionally reset form
+        // document.getElementById('orderForm').reset();
+    }
+
+    // ===== VISITOR COUNT SIMULATION =====
+    function updateVisitorCount() {
+        const el = document.getElementById('visitorCount');
+        const base = 15;
+        const random = Math.floor(Math.random() * 20) + base;
+        el.textContent = random;
+    }
+    setInterval(updateVisitorCount, 8000);
+
+    // ===== STOCK COUNT SIMULATION =====
+    function updateStockCount() {
+        const el = document.getElementById('stockCount');
+        const counts = ['৮', '৯', '১০', '১১', '১২', '৭', '৬', '১৫'];
+        el.textContent = counts[Math.floor(Math.random() * counts.length)];
+    }
+    setTimeout(updateStockCount, 15000);
+</script>
+
+</body>
+</html>
